@@ -6,12 +6,26 @@ Skills réutilisables pour agents de coding (Antigravity, Pi Coding Agent, Mistr
 
 ```text
 .
-├── generic/              # Skills transverses (langages, workflows)
-│   ├── ada-spark/        # Développement Ada 2022 / SPARK haute intégrité
-│   └── factor-dev/       # Vocabulaires, tests et LSP Factor
-├── projects/             # Skills spécifiques à un projet (optionnel)
+├── generic/                          # Skills transverses (langages, frameworks, workflows)
+│   ├── ada-spark/                    # Développement Ada 2022 / SPARK haute intégrité
+│   ├── django-forms/                 # Patterns Django ModelForm / validation / HTMX
+│   ├── django-models/                # Patterns Django fat models / QuerySet
+│   ├── django-templates/             # Patterns Django templates / partials / filters
+│   ├── factor-dev/                   # Vocabulaires, tests et LSP Factor
+│   ├── git-workflow/                 # Commits atomiques, branches et PR/MR
+│   ├── htmx-patterns/                # Patterns HTMX pour Django
+│   ├── md-to-pdf/                    # Export Markdown vers PDF
+│   ├── mr-description/               # Résumé structuré de branche / MR
+│   ├── ticket-workflow/              # Processus strict en 6 phases pour tickets GitLab
+│   ├── zig-0-17/                     # Guide API Zig 0.17.0
+│   └── zig-tiger-style/              # Conventions Zig TigerStyle
+├── projects/                         # Skills spécifiques à un dépôt
+│   ├── openlab-architecture/         # Architecture OpenLab V2 (RBAC, mixins, models/)
+│   ├── openlab-prompt-reformulation/ # Prompt de reformulation d'issues OpenLab V2
+│   ├── piston-dev/                   # Workflow Piston (Ada 2022 + SPARK + CI)
+│   └── ztfd-repo-guidelines/         # Guidelines du dépôt Zig ztfd
 └── scripts/
-    └── link-skills.sh    # Lie les skills dans ~/.agents/skills/
+    └── link-skills.sh                # Lie les skills dans ~/.agents/skills/
 ```
 
 ## Installation locale
@@ -22,12 +36,7 @@ Skills réutilisables pour agents de coding (Antigravity, Pi Coding Agent, Mistr
 
 Ce script crée des liens symboliques de `generic/*` et `projects/*` vers `~/.agents/skills/`.
 
-## À importer ensuite
+## Exclusions volontaires
 
-Les skills présents dans tes dépôts projets locaux (comme `git-workflow`, `piston-dev`, `ztfd`) ou dans des dépôts Git séparés (`kps-da`) n'ont pas été copiés automatiquement.
-Pour en ajouter un :
-
-```bash
-cp -r /chemin/vers/mon-skill generic/   # ou projects/
-git add . && git commit -m "feat: add <nom-skill> skill" && git push
-```
+- `kps-da` (dépôt Git séparé)
+- Skills tiers (`find-docs`, `find-skills`, `package-usage`, `provider-upgrade`, `pulumi-*`, `scapy-pcap`)
