@@ -1,42 +1,42 @@
 # agent-skills
 
-Skills réutilisables pour agents de coding (Antigravity, Pi Coding Agent, Mistral Vibe).
+Reusable skills for coding agents (Antigravity, Pi Coding Agent, Mistral Vibe).
 
 ## Structure
 
 ```text
 .
-├── generic/                          # Skills transverses (langages, frameworks, workflows)
-│   ├── ada-spark/                    # Développement Ada 2022 / SPARK haute intégrité
-│   ├── django-forms/                 # Patterns Django ModelForm / validation / HTMX
-│   ├── django-models/                # Patterns Django fat models / QuerySet
-│   ├── django-templates/             # Patterns Django templates / partials / filters
-│   ├── factor-dev/                   # Vocabulaires, tests et LSP Factor
-│   ├── git-workflow/                 # Commits atomiques, branches et PR/MR
-│   ├── htmx-patterns/                # Patterns HTMX pour Django
-│   ├── md-to-pdf/                    # Export Markdown vers PDF
-│   ├── mr-description/               # Résumé structuré de branche / MR
-│   ├── ticket-workflow/              # Processus strict en 6 phases pour tickets GitLab
-│   ├── zig-0-17/                     # Guide API Zig 0.17.0
-│   └── zig-tiger-style/              # Conventions Zig TigerStyle
-├── projects/                         # Skills spécifiques à un dépôt
-│   ├── openlab-architecture/         # Architecture OpenLab V2 (RBAC, mixins, models/)
-│   ├── openlab-prompt-reformulation/ # Prompt de reformulation d'issues OpenLab V2
-│   ├── piston-dev/                   # Workflow Piston (Ada 2022 + SPARK + CI)
-│   └── ztfd-repo-guidelines/         # Guidelines du dépôt Zig ztfd
+├── generic/                          # Cross-project skills (languages, frameworks, workflows)
+│   ├── ada-spark/                    # High-integrity Ada 2022 / SPARK development
+│   ├── django-forms/                 # Django ModelForm, validation, and HTMX patterns
+│   ├── django-models/                # Django fat models and QuerySet patterns
+│   ├── django-templates/             # Django templates, partials, and filters patterns
+│   ├── factor-dev/                   # Factor vocabularies, tests, and LSP
+│   ├── git-workflow/                 # Atomic commits, branches, and PR/MR rules
+│   ├── htmx-patterns/                # HTMX patterns for Django
+│   ├── md-to-pdf/                    # Markdown to PDF export
+│   ├── mr-description/               # Structured branch and MR summary
+│   ├── ticket-workflow/              # Strict 6-phase process for GitLab tickets
+│   ├── zig-0-17/                     # Zig 0.17.0 API guide
+│   └── zig-tiger-style/              # Zig TigerStyle conventions
+├── projects/                         # Repository-specific skills
+│   ├── openlab-architecture/         # OpenLab V2 architecture (RBAC, mixins, models/)
+│   ├── openlab-prompt-reformulation/ # OpenLab V2 issue reformulation prompt
+│   ├── piston-dev/                   # Piston workflow (Ada 2022 + SPARK + CI)
+│   └── ztfd-repo-guidelines/         # Guidelines for the ztfd Zig repository
 └── scripts/
-    └── link-skills.sh                # Lie les skills dans ~/.agents/skills/
+    └── link-skills.sh                # Links skills into ~/.agents/skills/
 ```
 
-## Installation locale
+## Local Installation
 
 ```bash
 ./scripts/link-skills.sh
 ```
 
-Ce script crée des liens symboliques de `generic/*` et `projects/*` vers `~/.agents/skills/`.
+This script creates symbolic links from `generic/*` and `projects/*` to `~/.agents/skills/`.
 
-## Exclusions volontaires
+## Intentional Exclusions
 
-- `kps-da` (dépôt Git séparé)
-- Skills tiers (`find-docs`, `find-skills`, `package-usage`, `provider-upgrade`, `pulumi-*`, `scapy-pcap`)
+- `kps-da` (separate Git repository)
+- Third-party skills (`find-docs`, `find-skills`, `package-usage`, `provider-upgrade`, `pulumi-*`, `scapy-pcap`)

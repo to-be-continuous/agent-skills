@@ -93,7 +93,7 @@ Before closing a ticket, update every doc file touched by the implementation:
   `readme.md` index only if you added a whole new fragment. Apps without a `doc/` folder keep
   everything in their `readme.md`.
 - **`doc/rbac/<app>.md`** — if the ticket introduced a new permission, role check, or changed
-  who can access what, update that app's rights matrix and its "Permissions Django assignées"
+  who can access what, update that app's rights matrix and its "Assigned Django permissions"
   block. `doc/RBAC.md` itself only changes if a role, the mixin order, the pole scoping rule
   or a reference migration changed.
 - **`doc/database_v0.md`** — if a new model or field was added, update the schema.
