@@ -1,102 +1,102 @@
-# Prompt — Reformulation des tickets GitLab Openlab V2
+# Prompt — OpenLab V2 GitLab Ticket Reformulation
 
-> **Mode d'emploi :** Joins le fichier `gitlab_issues.json` à ce message dans Claude.ai, ou bien une série de paragraphe décrivant les tickets
-> puis envoie ce document tel quel comme premier message. Claude reformulera les tickets
-> un par un en suivant les instructions ci-dessous.
+> **How to use:** Attach `gitlab_issues.json` to this message in Claude.ai, or paste a set of paragraphs that describe the tickets.
+> Then send this document as-is as the first message. Claude will rewrite each ticket
+> one by one according to the instructions below.
 
 ---
 
 
-## Documentation disponible dans le repo
+## Available Repository Documentation
 
-| Fichier | Contenu |
+| File | Content |
 |---|---|
-| `doc/RBAC.md` + `doc/rbac/<app>.md` | Rôles et scoping (fichier parent) ; matrice des droits par app (fragments) |
-| `doc/Sitemap.md` | Schéma de navigation (flowchart Mermaid) |
-| `doc/openlab_model.md` | Modèle de données complet (ERD Mermaid) |
-| `machines/readme.md` | Modèles, URL patterns, forms, tests, ER diagram |
-| `logistics/readme.md` | Circuit achat, mouvements de stock, fixtures, tests |
-| `projects/readme.md` | Modèles, statuts, editability, URL patterns, tests |
-| `doc/breadcrumb.md` | Système de fil d'Ariane |
+| `doc/RBAC.md` + `doc/rbac/<app>.md` | Roles and scoping (parent file); rights matrix per app (fragments) |
+| `doc/Sitemap.md` | Navigation diagram (Mermaid flowchart) |
+| `doc/openlab_model.md` | Full data model (Mermaid ERD) |
+| `machines/readme.md` | Models, URL patterns, forms, tests, ER diagram |
+| `logistics/readme.md` | Purchase workflow, stock movements, fixtures, tests |
+| `projects/readme.md` | Models, statuses, editability, URL patterns, tests |
+| `doc/breadcrumb.md` | Breadcrumb system |
 
 ---
 
-## Ta tâche
+## Your Task
 
-Pour **chaque ticket a créer**, produis une version reformulée avec le format suivant.
+For **each ticket to create**, produce a rewritten version in the format below.
 
-### Format de sortie par ticket
+### Output Format per Ticket
 
-Produis un bloc JSON pour chaque ticket. Regroupe tous les tickets dans un tableau JSON.
+Produce one JSON object for each ticket. Group all tickets into a single JSON array.
 
 ```json
 [
   {
     "iid": 13,
-    "title": "Titre amélioré et précis",
-    "description": "...description reformulée en Markdown..."
+    "title": "Improved and specific title",
+    "description": "...rewritten description in Markdown..."
   },
   ...
 ]
 ```
 
-### Structure de la description Markdown
+### Markdown Description Structure
 
 ```markdown
-## Contexte
-[Pourquoi ce ticket existe, quelle partie du système est concernée,
- liens avec les autres features si pertinent]
+## Context
+[Why this ticket exists, which part of the system it affects,
+and links to related features when relevant]
 
-## Objectif
-[Ce que la feature/fix doit accomplir — formulé du point de vue utilisateur
- ou technique selon la nature du ticket]
+## Objective
+[What the feature or fix must do — written from a user
+or technical perspective based on the ticket type]
 
 ## Checklist
-- [ ] Sous-tâche concrète et actionnable (ex: "Créer la vue `PlanningListView` dans `planning/views.py`")
+- [ ] Concrete, actionable subtask (for example, "Create `PlanningListView` in `planning/views.py`")
 - [ ] ...
 
-## Pointeurs de documentation
-- `doc/RBAC.md` + `doc/rbac/<app>.md` — si des permissions sont concernées
-- `machines/readme.md` — si l'app machines est concernée
-- [autres fichiers du projet pertinents pour ce ticket]
+## Documentation Pointers
+- `doc/RBAC.md` + `doc/rbac/<app>.md` — if permissions are affected
+- `machines/readme.md` — if the machines app is affected
+- [other project files relevant to this ticket]
 
-## Definition of done
-- [ ] Critère fonctionnel 1
-- [ ] Critère fonctionnel 2
-- [ ] Tests unitaires ou d'intégration ajoutés/mis à jour
-- [ ] Permissions vérifiées côté vue (si applicable)
-- [ ] Documentation mise à jour (si applicable)
+## Definition of Done
+- [ ] Functional criterion 1
+- [ ] Functional criterion 2
+- [ ] Unit or integration tests added or updated
+- [ ] View-level permissions verified (if applicable)
+- [ ] Documentation updated (if applicable)
 ```
 
-### Règles de reformulation
+### Reformulation Rules
 
-1. **Ne modifie pas la portée** du ticket original — reformule, n'invente pas de nouvelles fonctionnalités.
-2. **Checklist actionnables** : cite les fichiers et classes Django concernés quand tu les connais avec certitude (ex : `"Ajouter `LoginRequiredMixin` dans `trainings/views.py`"`).
-3. **Titre** : court, précis, en français. Si l'original est déjà bien, affine légèrement.
-4. **Omets** les sections qui n'ont vraiment rien à dire (ex : pas de "Pointeurs de documentation" si le ticket est purement UX sans impact code).
-5. **Tickets docs/support** (ex : #1 "charte de projet", #7 "prise en main Django") : adapte le format — la checklist sera orientée livrables documentaires plutôt que code.
-6. **Tickets DevOps/CI-CD** (milestone "DevOps pipeline CI-CD") : la checklist doit mentionner les étapes pipeline GitLab CI/CD, les fichiers `.gitlab-ci.yml`, Docker, etc.
+1. **Do not change the scope** of the original ticket. Rewrite it; do not invent new features.
+2. **Actionable checklists:** Name the relevant Django files and classes when you know them with certainty (for example: `"Add `LoginRequiredMixin` in `trainings/views.py`"`).
+3. **Title:** Keep it short, specific, and in English. If the original title is already clear, refine it slightly.
+4. **Omit empty sections:** Remove sections that add no value (for example, omit "Documentation Pointers" if a ticket is purely UX with no code impact).
+5. **Documentation and support tickets** (for example, #1 "project charter" or #7 "Django onboarding"): Adapt the format so the checklist targets documentation deliverables instead of code.
+6. **DevOps and CI/CD tickets** (milestone "DevOps CI/CD pipeline"): Include GitLab CI/CD pipeline stages, `.gitlab-ci.yml`, Docker, and related steps in the checklist.
 
 ---
 
-## Milestone
+## Milestones
 
-Voici les noms des milestones du projet
+These are the project milestone names:
 
-1. Gestion des réservations et plannings
-2. Gestion des projets
-3. Gestion commande et prestations
-4. Gestion de stocks et matériaux
-5. Gestion : API-Gateway
-6. Gestion des maintenances
-7. Gestion des droits et permissions
-8. Gestion système de ticketing
-9. Gestion des facturations
-10. Gestion RH
+1. Reservations and schedule management
+2. Project management
+3. Orders and services management
+4. Stock and materials management
+5. API-Gateway management
+6. Maintenance management
+7. Rights and permissions management
+8. Ticketing system management
+9. Billing management
+10. HR management
 
-## Label
+## Labels
 
-Voici les noms des labels GitLab du projet :
+These are the GitLab label names in the project:
 
 1. critical
 2. bug
@@ -117,14 +117,14 @@ Voici les noms des labels GitLab du projet :
 
 ---
 
-## Exemple attendu
+## Expected Example
 
-Pour le ticket `#35` — `"Feature : Liste Machine"` (description originale vide ou minimale) :
+For ticket `#35` — `"Feature: Machine List"` (with an empty or minimal original description):
 
 ```json
 {
   "iid": 35,
-  "title": "Feature : Page liste des machines",
-  "description": "## Contexte\nPage d'accueil de l'app `machines`. Accessible à tous (y compris Guest). Affiche le catalogue des machines disponibles dans le lab.\n\n## Objectif\nPermettre à n'importe quel visiteur de parcourir les machines disponibles, avec accès au détail de chaque machine.\n\n## Checklist\n- [ ] Vérifier que `MachinesHomeView` retourne bien toutes les machines avec `Machine.objects.all()`\n- [ ] Ajouter un filtre par catégorie (`MachineCategory`) via paramètre GET\n- [ ] Afficher le statut de disponibilité (`bookable`, `needs_staff`)\n- [ ] Lier chaque carte machine vers `machines:detail`\n- [ ] Template : `machines/machine_list.html` avec cards PicoCSS\n\n## Pointeurs de documentation\n- `machines/readme.md` — URL patterns, modèles, templates existants\n- `doc/RBAC.md` — confirmation que la liste est accessible en Guest\n\n## Definition of done\n- [ ] La page `/machines/` s'affiche sans être connecté (Guest)\n- [ ] Toutes les machines sont listées\n- [ ] Filtre par catégorie fonctionnel\n- [ ] Tests `MachinesHomeViewTest` mis à jour\n"
+  "title": "Feature: Machine list page",
+  "description": "## Context\nHome page of the `machines` app. Accessible to everyone (including Guest). Shows the catalog of available machines in the lab.\n\n## Objective\nAllow any visitor to browse available machines and open the detail view for each machine.\n\n## Checklist\n- [ ] Verify that `MachinesHomeView` returns all machines with `Machine.objects.all()`\n- [ ] Add a category filter (`MachineCategory`) through a GET parameter\n- [ ] Show availability status (`bookable`, `needs_staff`)\n- [ ] Link each machine card to `machines:detail`\n- [ ] Template: `machines/machine_list.html` with PicoCSS cards\n\n## Documentation Pointers\n- `machines/readme.md` — URL patterns, models, and existing templates\n- `doc/RBAC.md` — confirms Guest access to the list\n\n## Definition of Done\n- [ ] The `/machines/` page loads without login (Guest)\n- [ ] All machines appear in the list\n- [ ] Category filter works\n- [ ] `MachinesHomeViewTest` tests are updated\n"
 }
 ```

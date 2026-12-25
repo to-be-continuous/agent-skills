@@ -48,13 +48,13 @@ Always use `get_mailer().send(...)` — never `django.core.mail` directly. In te
 
 ### Export / Import
 
-Tout export de ressource appartient à `<app>/exports.py` en tant que sous-classe de `BaseExporter` (`core/io/exports/base.py`). Tout import appartient à `<app>/imports.py` en tant que classe standalone.
+Put every resource exporter in `<app>/exports.py` as a subclass of `BaseExporter` (`core/io/exports/base.py`). Put every importer in `<app>/imports.py` as a standalone class.
 
-**Export :** override `get_headers()`, `get_queryset()`, `get_rows()`, `get_filename_base()`. Pour CSV compatible Excel FR, override `export()` et instancier `FrenchCsvFormat` (voir `TrainingQuizExporter` dans `trainings/exports.py`). La vue garde son RBAC et délègue : `return MyExporter(obj, request).export()`. Utiliser `ExportView` (`core/io`) uniquement si le RBAC = `LoginRequiredMixin` simple + format dans l'URL (`<str:format>`).
+**Export:** Override `get_headers()`, `get_queryset()`, `get_rows()`, and `get_filename_base()`. For French Excel-compatible CSV, override `export()` and instantiate `FrenchCsvFormat` (see `TrainingQuizExporter` in `trainings/exports.py`). The view keeps its RBAC checks and delegates to the exporter: `return MyExporter(obj, request).export()`. Use `ExportView` (`core/io`) only when RBAC uses plain `LoginRequiredMixin` and the URL includes the format (`<str:format>`).
 
-**Import :** suivre `TrainingQuizImporter` dans `trainings/imports.py` : méthodes `parse_and_validate(stream) -> (rows, errors)` utilisant `CsvFormat().parse()` (auto-détecte `,`/`;`) + `apply(...) @transaction.atomic`. Ne pas sous-classer `BaseImporter` : `import_rows()` lève `NotImplementedError`.
+**Import:** Follow `TrainingQuizImporter` in `trainings/imports.py`: implement `parse_and_validate(stream) -> (rows, errors)` with `CsvFormat().parse()` (which detects `,` and `;` automatically) and `apply(...)` with `@transaction.atomic`. Do not subclass `BaseImporter` because `import_rows()` raises `NotImplementedError`.
 
-Voir `core/io/readme.md` pour l'architecture complète.
+See `core/io/readme.md` for the full architecture.
 
 ### Gateway / external clients
 
