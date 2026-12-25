@@ -1,0 +1,70 @@
+name: Agent Skills CI
+
+on:
+  pull_request: {}
+  push:
+    branches:
+      - "main"
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  lint:
+    name: Static Analysis, Scripts, and Secrets
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install Determinate Nix
+        uses: DeterminateSystems/determinate-nix-action@cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f  # v3.25.0
+        with:
+          extra-conf: |
+            abort-on-warn = true
+            accept-flake-config = true
+
+      - name: Lint workflows, shell scripts, Python scripts, and secrets
+        run: |
+          nix shell nixpkgs#actionlint nixpkgs#zizmor nixpkgs#shellcheck nixpkgs#betterleaks nixpkgs#python313 --command bash -euo pipefail <<'EOF'
+          actionlint
+          zizmor --persona=pedantic .github
+          mapfile -t sh_files < <(find . -path ./.git -prune -o -name "*.sh" -print)
+          if (( ${#sh_files[@]} > 0 )); then
+            shellcheck --severity=style "${sh_files[@]}"
+          fi
+          mapfile -t py_files < <(find . -path ./.git -prune -o -name "*.py" -print)
+          if (( ${#py_files[@]} > 0 )); then
+            python3 -m py_compile "${py_files[@]}"
+          fi
+          betterleaks git . --redact
+          EOF
+
+  dependency-review:
+    name: Dependency Review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Review dependency vulnerabilities
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec  # v5.0.1
+        with:
+          fail-on-severity: moderate
